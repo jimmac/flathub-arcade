@@ -41,13 +41,13 @@ APP_IDS = {
     "carburetor": "io.frama.tractor.carburetor",
     "cartridges": "page.kramo.Cartridges",
     "characters": "org.gnome.Characters",
-    "cheese": "org.gnome.Cheese",
+    "cheese": None,  # EOL on Flathub (is_eol, repo archived)
     "chess-clock": "eu.fortysixandtwo.chessclock",
     "citations": "org.gnome.World.Citations",
     "clapper": "com.github.rafostar.Clapper",
     "clairvoyant": "com.cassidyjames.clairvoyant",
     "collision": "dev.geopjr.Collision",
-    "color-manager": None,
+    "color-manager": None,  # exists on Flathub (org.gnome.ColorViewer), intentionally marked not-on-Flathub
     "colorcode": "com.oyajun.ColorCode",
     "moviola": None,
     "commit": "re.sonny.Commit",
@@ -63,14 +63,14 @@ APP_IDS = {
     "dev-toolbox": "me.iepure.devtoolbox",
     "dialect": "app.drey.Dialect",
     "disk-analyzer": "org.gnome.baobab",
-    "disks": "org.gnome.DiskUtility",
+    "disks": None,  # removed from Flathub
     "railway": "de.schmidhuberj.DieBahn",
     "drum-machine": "io.github.revisto.drum-machine",
     "dspy": "org.gnome.dspy",
     "ear-tag": "app.drey.EarTag",
     "elastic": "app.drey.Elastic",
     "element": "im.riot.Riot",
-    "elfin": "cafe.avery.Delfin",
+    "elfin": None,  # exists on Flathub (cafe.avery.Delfin), intentionally marked not-on-Flathub
     "emblem": "org.gnome.design.Emblem",
     "errands": "io.github.mrvladus.List",
     "esim": None,
@@ -110,7 +110,7 @@ APP_IDS = {
     "laser": "nl.andreasknoben.Laser",
     "letterpress": None,
     "letters": "net.codelogistics.letters",
-    "lipi": None,
+    "lipi": None,  # exists on Flathub (io.github.shonebinu.Glyph), intentionally marked not-on-Flathub
     "logs": "org.gnome.Logs",
     "loupe": "org.gnome.Loupe",
     "lorem": "org.gnome.design.Lorem",
@@ -146,7 +146,7 @@ APP_IDS = {
     "rissole": None,
     "robots": "org.gnome.Robots",
     "rotor": None,
-    "screenshot": "org.gnome.Screenshot",
+    "screenshot": None,  # removed from Flathub (superseded by shell screenshot UI)
     "scriptorium": "io.github.cgueret.Scriptorium",
     "seahorse": "org.gnome.seahorse.Application",
     "settings": None,
@@ -161,9 +161,9 @@ APP_IDS = {
     "sound-recorder": "org.gnome.SoundRecorder",
     "ssh-pilot": "io.github.mfat.sshpilot",
     "stereotype": None,
-    "keypunch": "dev.bragefuglseth.Keypunch",
+    "keypunch": "no.bragefuglseth.Keypunch",  # renamed from dev.bragefuglseth.Keypunch
     "sudoku": "org.gnome.Sudoku",
-    "system-monitor": "org.gnome.SystemMonitor",
+    "system-monitor": None,  # removed from Flathub
     "tabs": None,
     "tangram": "re.sonny.Tangram",
     "simba": None,

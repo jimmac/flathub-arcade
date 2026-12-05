@@ -228,6 +228,9 @@ local vcanvas = nil    -- main VW×VH virtual screen
 local icon_canvas = nil -- 32×32 icon for shader effects
 local flathub_canvas = nil -- VW×VH flathub overlay
 
+-- optional custom "not on Flathub" badge sprite (assets/badge.png)
+local badge_image = nil
+
 -- bitmap fonts
 local bfont = nil      -- narrow 5px bitmap font (descriptions)
 local bfont_w = nil    -- wide 5px bitmap font (titles)
@@ -408,6 +411,12 @@ function love.load()
     -- load flathub image
     flathub_image = love.graphics.newImage("assets/flathub.png")
     flathub_image:setFilter("nearest", "nearest")
+
+    -- optional custom badge sprite; falls back to procedural drawing
+    if love.filesystem.getInfo("assets/badge.png") then
+        badge_image = love.graphics.newImage("assets/badge.png")
+        badge_image:setFilter("nearest", "nearest")
+    end
 
     -- load sounds
     sfx_swoosh = love.audio.newSource("assets/sfx/swoosh.wav", "static")
@@ -1167,6 +1176,38 @@ function states.game:gamepadpressed(joystick, button)
     end
 end
 
+------------------------------------------------------------
+-- "NOT ON FLATHUB" BADGE
+-- small pixel tag drawn into the bottom-right corner of the
+-- 32×32 icon canvas for apps without a Flathub app ID.
+-- Drawn on the icon canvas so it glitches along with the icon.
+-- Uses assets/badge.png if present, otherwise draws procedurally.
+------------------------------------------------------------
+local function draw_not_on_flathub_badge()
+    if badge_image then
+        -- anchor sprite to the bottom-right corner of the 32×32 canvas
+        love.graphics.setColor(1, 1, 1)
+        love.graphics.draw(badge_image,
+            32 - badge_image:getWidth(), 32 - badge_image:getHeight())
+        return
+    end
+    local amber = {0xf5/255, 0xa5/255, 0x24/255}
+    -- dark plate in the 8×8 corner area, corners notched (plus shape)
+    love.graphics.setColor(0, 0, 0, 0.85)
+    love.graphics.rectangle("fill", 25, 24, 6, 8)
+    love.graphics.rectangle("fill", 24, 25, 8, 6)
+    -- amber 1px outline tracing the notched plate
+    love.graphics.setColor(amber[1], amber[2], amber[3])
+    love.graphics.rectangle("fill", 25, 24, 6, 1) -- top
+    love.graphics.rectangle("fill", 25, 31, 6, 1) -- bottom
+    love.graphics.rectangle("fill", 24, 25, 1, 6) -- left
+    love.graphics.rectangle("fill", 31, 25, 1, 6) -- right
+    -- white exclamation mark inside
+    love.graphics.setColor(C.fg)
+    love.graphics.rectangle("fill", 27, 25, 1, 3) -- stem
+    love.graphics.rectangle("fill", 27, 29, 1, 1) -- dot
+end
+
 function states.game:draw()
     if icon_count == 0 then
         love.graphics.setColor(C.fg)
@@ -1187,6 +1228,10 @@ function states.game:draw()
         love.graphics.draw(icon.anim:getImage(), 0, 0)
     else
         love.graphics.draw(icon.image, 0, 0)
+    end
+    -- corner badge for apps not on Flathub
+    if not icon.flatpak then
+        draw_not_on_flathub_badge()
     end
     love.graphics.setCanvas(vcanvas)
 
